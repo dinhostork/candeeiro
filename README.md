@@ -2,7 +2,7 @@
 
 Usina virtual de demonstração: 100 casas simuladas, com painel solar e bateria, coordenadas para cobrir a falta de energia quando uma usina cai.
 
-O projeto está no começo. Por enquanto, há só a estrutura da solução.
+O projeto está no começo. Por enquanto, há só a estrutura da solução e os serviços locais.
 
 ## Compilar e testar
 
@@ -12,6 +12,21 @@ O projeto está no começo. Por enquanto, há só a estrutura da solução.
 dotnet build
 dotnet test
 ```
+
+## Banco e broker locais
+
+É preciso ter o Docker com o Compose. Copie o arquivo de exemplo, troque as senhas em `.env` e suba o PostgreSQL e o Mosquitto:
+
+```bash
+cp .env.exemplo .env
+docker compose up -d --wait
+```
+
+O PostgreSQL atende em `127.0.0.1:5433` e o Mosquitto em `127.0.0.1:1883`. As portas podem ser trocadas em `.env`.
+
+O broker recusa conexão anônima. Os usuários `api` e `simulador` acessam só os tópicos do próprio papel.
+
+A senha do banco vale a partir da criação do volume. Para trocá-la depois, apague os dados locais com `docker compose down -v` e suba de novo.
 
 ## Estrutura
 
@@ -23,6 +38,7 @@ dotnet test
 | `src/Candeeiro.Painel` | Envio do estado ao painel web |
 | `src/Candeeiro.Contratos` | Mensagens trocadas entre a API e o simulador |
 | `src/Candeeiro.Simulador` | Casas simuladas, em processo separado |
+| `infra/` | Configuração do Mosquitto |
 | `tests/` | Testes de unidade e de integração |
 
 ## Documentação
