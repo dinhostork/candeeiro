@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../Candeeiro.Contratos/Candeeiro.Contratos.csproj" />
+  </ItemGroup>
+
+</Project>
