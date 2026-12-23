@@ -11,7 +11,10 @@ O projeto está no começo. Por enquanto, há só a estrutura da solução e os 
 ```bash
 dotnet build
 dotnet test
+dotnet format --verify-no-changes
 ```
+
+O CI executa os mesmos comandos em cada PR.
 
 ## Banco e broker locais
 
