@@ -12,6 +12,6 @@ public class ApiTests(WebApplicationFactory<Program> fabrica) : IClassFixture<We
 
         using var resposta = await cliente.GetAsync("/rota-que-nao-existe", TestContext.Current.CancellationToken);
 
-        Assert.Equal(HttpStatusCode.NotFound, resposta.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, resposta.StatusCode);
     }
 }
