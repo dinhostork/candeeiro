@@ -11,4 +11,4 @@ TestResults/
 # Configuração local e segredos
 .env
 .env.*
-!.env.example
+!.env.exemplo

@@ -1,0 +1,11 @@
+# Cada usuário acessa só os tópicos do seu papel. Ver "Tópicos MQTT" em docs/arquitetura.md.
+
+user api
+topic write candeeiro/v1/+/configuracao
+topic read candeeiro/v1/+/casas/+/medicao
+topic write candeeiro/v1/+/casas/+/ordem
+
+user simulador
+topic read candeeiro/v1/+/configuracao
+topic write candeeiro/v1/+/casas/+/medicao
+topic read candeeiro/v1/+/casas/+/ordem

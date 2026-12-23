@@ -1,0 +1,44 @@
+name: candeeiro
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: candeeiro
+      POSTGRES_DB: candeeiro
+      POSTGRES_PASSWORD: ${POSTGRES_SENHA:?defina no arquivo .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORTA:-5433}:5432"
+    volumes:
+      # A partir da versão 18, a imagem guarda os dados em uma subpasta por versão.
+      - postgres-dados:/var/lib/postgresql
+    healthcheck:
+      # Por TCP, porque o servidor temporário da primeira inicialização só atende pelo socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "candeeiro", "-d", "candeeiro"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+      start_interval: 1s
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    command: ["sh", "/mosquitto/config/iniciar.sh"]
+    environment:
+      MQTT_SENHA_API: ${MQTT_SENHA_API:?defina no arquivo .env}
+      MQTT_SENHA_SIMULADOR: ${MQTT_SENHA_SIMULADOR:?defina no arquivo .env}
+    ports:
+      - "127.0.0.1:${MQTT_PORTA:-1883}:1883"
+    volumes:
+      - ./infra/mosquitto:/mosquitto/config:ro
+    healthcheck:
+      # Conecta com usuário e senha, assina e sai.
+      test: ["CMD-SHELL", "mosquitto_sub -u api -P \"$$MQTT_SENHA_API\" -t 'candeeiro/v1/+/casas/+/medicao' -E"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+      start_interval: 1s
+
+volumes:
+  postgres-dados:
