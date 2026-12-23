@@ -1,0 +1,43 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+indent_size = 4
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_using_directive_placement = outside_namespace:warning
+dotnet_sort_system_directives_first = true
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
+
+# Campos privados: _camelCase
+dotnet_naming_symbols.campos_privados.applicable_kinds = field
+dotnet_naming_symbols.campos_privados.applicable_accessibilities = private
+dotnet_naming_style.sublinhado_camel_case.capitalization = camel_case
+dotnet_naming_style.sublinhado_camel_case.required_prefix = _
+dotnet_naming_rule.campos_privados_com_sublinhado.symbols = campos_privados
+dotnet_naming_rule.campos_privados_com_sublinhado.style = sublinhado_camel_case
+dotnet_naming_rule.campos_privados_com_sublinhado.severity = warning
+
+# Constantes e campos static readonly privados: PascalCase
+dotnet_naming_symbols.constantes_privadas.applicable_kinds = field
+dotnet_naming_symbols.constantes_privadas.applicable_accessibilities = private
+dotnet_naming_symbols.constantes_privadas.required_modifiers = const
+dotnet_naming_symbols.estaticos_privados.applicable_kinds = field
+dotnet_naming_symbols.estaticos_privados.applicable_accessibilities = private
+dotnet_naming_symbols.estaticos_privados.required_modifiers = static, readonly
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+dotnet_naming_rule.constantes_em_pascal_case.symbols = constantes_privadas
+dotnet_naming_rule.constantes_em_pascal_case.style = pascal_case
+dotnet_naming_rule.constantes_em_pascal_case.severity = warning
+dotnet_naming_rule.estaticos_em_pascal_case.symbols = estaticos_privados
+dotnet_naming_rule.estaticos_em_pascal_case.style = pascal_case
+dotnet_naming_rule.estaticos_em_pascal_case.severity = warning

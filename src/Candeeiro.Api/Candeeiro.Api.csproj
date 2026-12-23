@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="../Candeeiro.Despacho/Candeeiro.Despacho.csproj" />
+    <ProjectReference Include="../Candeeiro.Ingestao/Candeeiro.Ingestao.csproj" />
+    <ProjectReference Include="../Candeeiro.Painel/Candeeiro.Painel.csproj" />
+  </ItemGroup>
+
+</Project>

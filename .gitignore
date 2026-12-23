@@ -1,0 +1,14 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+
+# Editores
+.vs/
+.idea/
+
+# Configuração local e segredos
+.env
+.env.*
+!.env.example

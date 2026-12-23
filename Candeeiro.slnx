@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Candeeiro.Api/Candeeiro.Api.csproj" />
+    <Project Path="src/Candeeiro.Contratos/Candeeiro.Contratos.csproj" />
+    <Project Path="src/Candeeiro.Despacho/Candeeiro.Despacho.csproj" />
+    <Project Path="src/Candeeiro.Ingestao/Candeeiro.Ingestao.csproj" />
+    <Project Path="src/Candeeiro.Painel/Candeeiro.Painel.csproj" />
+    <Project Path="src/Candeeiro.Simulador/Candeeiro.Simulador.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Candeeiro.TestesIntegracao/Candeeiro.TestesIntegracao.csproj" />
+    <Project Path="tests/Candeeiro.TestesUnidade/Candeeiro.TestesUnidade.csproj" />
+  </Folder>
+</Solution>
